@@ -67,7 +67,8 @@ test of the candidate's ability.
 - `ats_evaluator.py`: scoring, keyword matching, sections, CLI, and LLM tips.
 - `streamlit_app.py`: the web app (Streamlit).
 - `Dockerfile`: image for Hugging Face Spaces (Docker SDK, port 8501).
-- `requirements.txt`: pinned Python packages.
+- `requirements.txt`: pinned Python packages for the app (no dev tools).
+- `requirements-dev.txt`: adds `pytest` for tests.
 - `tests/test_evaluator.py`: pytest tests.
 - `.env.example`: template for LLM settings. Copy it to `.env`.
 
@@ -179,7 +180,7 @@ chat API.
 ## Tests
 
 ```bash
-pip install pytest
+pip install -r requirements-dev.txt
 pytest -v
 ```
 
