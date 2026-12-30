@@ -188,15 +188,17 @@ The tests cover alias matching, empty input, missing keywords, section
 parsing and weights, offline suggestions, CLI flags, and the Streamlit
 report builder.
 
-## Deploy to Hugging Face Spaces
+## Deploy
 
-The `README.md` front matter sets `sdk: docker` and `app_port: 8501`.
+### Hugging Face Spaces (Docker)
+
 The `Dockerfile` builds a CPU-only image and downloads the embedding model
-at build time.
+at build time. The `README.md` front matter sets `sdk: docker` and
+`app_port: 8501`.
 
 ```bash
 hf auth login
-hf repo create <username>/ats-resume-evaluator --space --sdk docker
+hf repos create <username>/ats-resume-evaluator --type space --sdk docker
 hf upload <username>/ats-resume-evaluator streamlit_app.py --repo-type space
 hf upload <username>/ats-resume-evaluator ats_evaluator.py --repo-type space
 hf upload <username>/ats-resume-evaluator requirements.txt --repo-type space
@@ -206,5 +208,21 @@ hf upload <username>/ats-resume-evaluator sample_resume.pdf --repo-type space
 hf upload <username>/ats-resume-evaluator .dockerignore --repo-type space
 ```
 
-Do not upload `.env`. To use LLM tips on the Space, add `ARK_API_KEY` and
-`ARK_MODEL` as Space secrets in the Space settings.
+Do not upload `.env` or `requirements-dev.txt`. To use LLM tips on the Space,
+add `ARK_API_KEY` and `ARK_MODEL` as Space secrets in the Space settings.
+
+Note (December 2026): Hugging Face accepts only `gradio`, `docker`, or
+`static` as a new Space SDK, and Docker or Gradio Spaces on free
+`cpu-basic` hardware need a PRO subscription. A free Space can only be
+static, so it cannot run this Python app.
+
+### Streamlit Community Cloud (free, public GitHub repo)
+
+1. Push this repo to a public GitHub repository.
+2. Sign in at https://share.streamlit.io with GitHub.
+3. Click **Create app**, pick the repo and branch, and set the main file to
+   `streamlit_app.py`.
+4. Optional: add `ARK_API_KEY` and `ARK_MODEL` in the app secrets settings
+   to turn on LLM tips. Without them, the app uses offline tips.
+
+`requirements.txt` is installed as-is. `requirements-dev.txt` is not needed.
